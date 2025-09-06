@@ -5,7 +5,7 @@ from datetime import datetime
 app = Flask(__name__)
 DB_NAME = "database.db"
 
-# ساخت جدول بیماران (فقط بار اول اجرا میشه)
+
 def init_db():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -21,7 +21,7 @@ def init_db():
     conn.commit()
     conn.close()
 
-# افزودن بیمار جدید
+
 def add_patient(name, file_number, next_visit, follow_up):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -30,7 +30,7 @@ def add_patient(name, file_number, next_visit, follow_up):
     conn.commit()
     conn.close()
 
-# گرفتن بیماران (با امکان فیلتر بر اساس تاریخ)
+
 def get_patients(filter_date=None):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
